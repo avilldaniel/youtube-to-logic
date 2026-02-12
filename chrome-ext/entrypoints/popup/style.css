@@ -57,6 +57,16 @@ input::placeholder {
 	color: rgba(255, 255, 255, 0.35);
 }
 
+input.invalid {
+	border-color: #e5484d;
+}
+
+.error-msg {
+	margin: 0.3rem 0 0;
+	font-size: 0.8rem;
+	color: #e5484d;
+}
+
 .field-group {
 	margin-bottom: 0.85rem;
 }

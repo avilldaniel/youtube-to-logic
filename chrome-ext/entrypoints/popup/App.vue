@@ -4,6 +4,33 @@ import { ref } from 'vue';
 const youtubeUrl = ref('');
 const bpm = ref<number | null>(null);
 const musicalKey = ref('');
+const urlError = ref('');
+
+function extractVideoId(raw: string): string | null {
+  let url: URL;
+  try {
+    url = new URL(raw);
+  } catch {
+    return null;
+  }
+
+  if (url.protocol !== 'https:' && url.protocol !== 'http:') return null;
+
+  const host = url.hostname.replace(/^www\./, '').replace(/^m\./, '');
+
+  // https://youtube.com/watch?v=VIDEO_ID
+  if (host === 'youtube.com' && url.pathname === '/watch') {
+    return url.searchParams.get('v') || null;
+  }
+
+  // https://youtu.be/VIDEO_ID
+  if (host === 'youtu.be') {
+    const id = url.pathname.slice(1); // strip leading "/"
+    return id || null;
+  }
+
+  return null;
+}
 
 const keyOptions = [
   { value: '', label: 'Select key...' },
@@ -34,8 +61,15 @@ const keyOptions = [
 ];
 
 function handleConvert() {
+  const videoId = extractVideoId(youtubeUrl.value.trim());
+  if (!videoId) {
+    urlError.value = 'Enter a valid YouTube URL';
+    return;
+  }
+  urlError.value = '';
+
   console.log('Convert:', {
-    url: youtubeUrl.value,
+    videoId,
     bpm: bpm.value,
     key: musicalKey.value,
   });
@@ -52,7 +86,10 @@ function handleConvert() {
         type="text"
         placeholder="Paste URL here"
         required
+        :class="{ invalid: urlError }"
+        @input="urlError = ''"
       />
+      <p v-if="urlError" class="error-msg">{{ urlError }}</p>
     </div>
     <div class="field-row">
       <div class="field-group">
