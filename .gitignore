@@ -8,15 +8,14 @@ pnpm-debug.log*
 lerna-debug.log*
 
 node_modules
-.output
+chrome-ext/.output
 stats.html
 stats-*.json
-.wxt
+chrome-ext/.wxt
 web-ext.config.ts
 
 # Editor directories and files
-.vscode/*
-!.vscode/extensions.json
+.vscode
 .idea
 .DS_Store
 *.suo
