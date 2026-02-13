@@ -44,7 +44,7 @@ def _download_mp3(video_id: str, tmp_dir: str) -> Path:
             {
                 "key": "FFmpegExtractAudio",
                 "preferredcodec": "mp3",
-                "preferredquality": "192",
+                "preferredquality": "128",
             }
         ],
         "outtmpl": f"{tmp_dir}/{video_id}.%(ext)s",
